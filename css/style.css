@@ -1,0 +1,621 @@
+/* ==========================================================
+   BA Political Science, Southern Leyte State University
+   Stylesheet for index.html (program) and about.html (agency)
+
+   1. Tokens          5. Homepage sections   9. Motion
+   2. Base            6. About Us            10. Small screens
+   3. Components      7. Footer              11. Skeleton loading
+   4. Masthead + nav  8. Apply Now dialog
+   ========================================================== */
+
+/* ==========================================================
+   1. TOKENS
+   ========================================================== */
+:root {
+  /* PROGRAM PALETTE (homepage and everything except About Us).
+     Navy follows the official SLSU website (navigation bar #1A3867,
+     footer #021A3C); gold comes from the program logo and posters. */
+  --navy: #1a3867;              /* navigation bar, buttons */
+  --navy-deep: #0b1d42;         /* hero, closing band, footer */
+  --navy-ink: #14213d;          /* body text */
+  --gold: #d9ad3c;              /* on navy only: accents, buttons */
+  --gold-bright: #e8c25e;       /* gold button hover */
+  --gold-deep: #9a7a22;         /* thin rules on light backgrounds, never text */
+  --ivory: #f6f3ec;             /* alternate sections */
+
+  --bg: #ffffff;
+  --text: var(--navy-ink);
+  --text-soft: #4b5670;
+  --line: #d5d9e2;
+  --surface: var(--ivory);
+  --surface-text: var(--navy-ink);
+  --surface-soft: #4f566a;
+  --surface-line: #ddd6c6;
+  --brand: var(--navy-deep);    /* hero panel */
+  --on-brand: #ffffff;
+  --on-brand-soft: #c9d1e3;
+  --brand-accent: var(--gold);  /* program name in the hero */
+  --accent: var(--navy);        /* buttons, links */
+  --accent-hover: var(--navy-deep);
+  --on-accent: #ffffff;
+  --rule: var(--gold-deep);     /* short rule under section headings */
+  --band: var(--navy-deep);     /* closing call-to-action band */
+  --on-band: #ffffff;
+  --invert-bg: var(--gold);     /* button on a dark band */
+  --invert-hover: var(--gold-bright);
+  --invert-text: var(--navy-deep);
+  --focus: var(--navy);
+  --focus-on-dark: var(--gold);
+
+  --mast-bg: #ffffff;           /* top band with the logos */
+  --mast-text: var(--navy-ink);
+  --mast-soft: #4b5670;
+  --bar-bg: var(--navy);        /* sticky navigation bar */
+  --on-bar: #ffffff;
+  --bar-indicator: var(--gold); /* underline under the current section */
+  --bar-line: rgb(255 255 255 / .16);
+  --footer-bg: var(--navy-deep);
+  --on-footer: #ffffff;
+  --footer-soft: #bfc8dc;
+  --footer-line: rgb(255 255 255 / .14);
+
+  --tile: #ffffff;              /* logo tiles */
+  --tile-line: rgb(20 33 61 / .12);
+  --field: #ffffff;             /* form inputs */
+  --field-text: var(--navy-ink);
+  --field-line: #6b7590;
+  --overlay: rgb(8 18 42 / .6); /* behind the Apply Now form */
+  --sk: rgb(20 33 61 / .1);     /* skeleton blocks on the page */
+  --sk-surface: rgb(20 33 61 / .1);
+  --sk-dark: rgb(255 255 255 / .16);
+  --backdrop: #e3e6ed;          /* outside the frame on wide or zoomed-out screens */
+  --scroll-thumb: #9aa4ba;
+
+  /* Type: the only two typefaces on the site, from the Logo Study */
+  --font-heading: "EB Garamond", Garamond, Georgia, serif;
+  --font-body: "Montserrat", "Segoe UI", Arial, sans-serif;
+
+  /* Layout */
+  --frame: 1440px;              /* the whole site stays inside this width */
+  --page: 1200px;               /* content width inside the frame */
+  --gutter: 24px;
+  --section: clamp(72px, 8vw, 120px);   /* space above and below each section */
+  --radius: 4px;
+  --bar-h: 56px;                /* sticky navigation bar height */
+
+  /* Motion: short and decelerating, so nothing makes people wait */
+  --ease: cubic-bezier(.2, .8, .2, 1);       /* quick off the mark, fluid settle */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);  /* entrances: arrives quickly, settles slowly */
+  --fast: 160ms;
+  --mid: 260ms;
+  --slow: 480ms;
+  --build: 1100ms;                          /* page build-in on arrival */
+}
+
+/* ABOUT US ONLY: IdeaOn agency palette (60-30-10).
+   Applied by class="theme-ideaon" on <html> in about.html.
+   These four colors must not be used anywhere else on the site. */
+.theme-ideaon {
+  --black: #000000;       /* Midnight Black: 60% dominant */
+  --white: #ffffff;       /* Signal White: 30% secondary */
+  --purple: #8839f1;      /* Power Purple: 10% accent */
+  --lavender: #e9ddfd;    /* Lavender Glow: support tint */
+
+  --bg: var(--black);
+  --text: var(--white);
+  --text-soft: var(--lavender);
+  --line: rgb(255 255 255 / .18);
+  --surface: var(--lavender);
+  --surface-text: var(--black);
+  --surface-soft: rgb(0 0 0 / .72);
+  --surface-line: rgb(0 0 0 / .16);
+  --brand: var(--black);
+  --on-brand: var(--white);
+  --on-brand-soft: var(--lavender);
+  --brand-accent: var(--purple);  /* large text only: 3.9:1 on black */
+  --accent: var(--purple);
+  --accent-hover: #7426de;
+  --on-accent: var(--white);      /* 5.4:1 on purple */
+  --rule: var(--purple);
+  --band: var(--purple);
+  --on-band: var(--white);
+  --invert-bg: var(--white);
+  --invert-hover: var(--lavender);
+  --invert-text: var(--black);
+  --focus: var(--white);
+  --focus-on-dark: var(--white);
+
+  --mast-bg: var(--black);
+  --mast-text: var(--white);
+  --mast-soft: var(--lavender);
+  --bar-bg: var(--black);
+  --on-bar: var(--white);
+  --bar-indicator: var(--purple);
+  --bar-line: rgb(255 255 255 / .18);
+  --footer-bg: var(--black);
+  --on-footer: var(--white);
+  --footer-soft: var(--lavender);
+  --footer-line: rgb(255 255 255 / .18);
+
+  --tile: var(--white);
+  --tile-line: rgb(0 0 0 / .1);
+  --field: var(--white);
+  --field-text: var(--black);
+  --field-line: var(--white);
+  --overlay: rgb(0 0 0 / .75);
+  --sk: rgb(255 255 255 / .12);
+  --sk-surface: rgb(0 0 0 / .1);
+  --sk-dark: rgb(255 255 255 / .2);
+  --backdrop: var(--black);
+  --scroll-thumb: #5b5b5b;
+}
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+@view-transition { navigation: auto; }   /* soft crossfade between the two pages */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 420ms; animation-timing-function: var(--ease); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background: var(--backdrop); color-scheme: light;
+  scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 24px);
+  scrollbar-color: var(--scroll-thumb) transparent;
+  accent-color: var(--accent);
+}
+.theme-ideaon { color-scheme: dark; }
+body {
+  max-width: var(--frame); min-height: 100vh; margin: 0 auto;
+  display: flex; flex-direction: column;
+  background: var(--bg); color: var(--text);
+  font: 400 1.0625rem/1.65 var(--font-body);
+  overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
+h1, h2 { font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.005em; }
+h3 { font-family: var(--font-body); font-weight: 600; }
+h1 { font-size: clamp(2.5rem, 1.25rem + 4vw, 4.75rem); line-height: 1.02; }
+h2 { font-size: clamp(1.875rem, 1.3rem + 1.9vw, 2.875rem); }
+h3 { font-size: 1.0625rem; line-height: 1.35; }
+p { margin: 0; max-width: 65ch; text-wrap: pretty; }
+ul, dl, dd { margin: 0; padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; transition: color var(--fast) var(--ease), text-decoration-color var(--fast) var(--ease); }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+[hidden] { display: none !important; }
+
+/* Frame: when the window is taller than the page, sections share the
+   spare height so the footer always sits at the bottom of the frame */
+main { flex: 1 0 auto; display: flex; flex-direction: column; }
+main > * { flex: 1 0 auto; }
+main > .closing { flex-grow: 0; }
+.section { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding-block: var(--section); }
+
+.wrap { width: min(var(--page), 100% - 2 * var(--gutter)); margin-inline: auto; }
+/* Alternate sections: every color inside switches with the surface */
+.section--alt { background: var(--surface); color: var(--surface-text); --text: var(--surface-text); --text-soft: var(--surface-soft); --line: var(--surface-line); --sk: var(--sk-surface); --focus: var(--surface-text); }
+.soft { color: var(--text-soft); }
+
+/* Skip link for keyboard users, hidden until it receives focus */
+.skip-link {
+  position: absolute; top: 8px; left: 8px; z-index: 100; padding: 10px 16px;
+  background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; border-radius: var(--radius);
+  transform: translateY(-160%); transition: transform var(--mid) var(--ease);
+}
+.skip-link:focus { transform: none; }
+
+/* Text still to be written. Remove class="todo" once it is filled in. */
+.todo { background: #fff3a8; color: #1a1a1a; padding: 0 .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* ==========================================================
+   3. COMPONENTS
+   ========================================================== */
+/* Section heading with a short rule under it: the one repeated motif */
+.section-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: clamp(40px, 4.5vw, 64px); }
+.section-head h2::after { content: ""; display: block; width: 56px; height: 2px; margin-top: 20px; background: var(--rule); }
+.section-head .soft { font-size: 1.0625rem; }
+.section-head--center { justify-items: center; text-align: center; }
+.section-head--center h2::after { margin-inline: auto; }
+
+/* Image holder. Absolute image, so a huge photo can never stretch the layout */
+.slot {
+  position: relative; min-width: 0; display: grid; place-items: center; overflow: hidden; padding: 8px;
+  background: color-mix(in srgb, currentColor 6%, transparent); color: inherit;
+  border: 1px dashed color-mix(in srgb, currentColor 35%, transparent); border-radius: var(--radius);
+  font: .8125rem/1.35 var(--font-body); text-align: center;
+}
+.slot:has(img) { padding: 0; border: 0; background: none; }
+.slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.slot--logo img { object-fit: contain; }
+
+.btn {
+  max-width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 10px 26px; border: 1.5px solid var(--accent);
+  border-radius: var(--radius); background: var(--accent); color: var(--on-accent);
+  font: 600 .9375rem/1.2 var(--font-body); letter-spacing: .01em; text-decoration: none; text-align: center; cursor: pointer;
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease), box-shadow var(--mid) var(--ease);
+}
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); box-shadow: 0 6px 16px -8px rgb(11 29 66 / .5); }
+.btn:active { transform: translateY(1px); box-shadow: none; }
+.btn--ghost { background: transparent; color: currentColor; border-color: color-mix(in srgb, currentColor 55%, transparent); }
+.btn--ghost:hover { background: color-mix(in srgb, currentColor 10%, transparent); border-color: currentColor; box-shadow: none; }
+.btn--invert { background: var(--invert-bg); color: var(--invert-text); border-color: var(--invert-bg); }
+.btn--invert:hover { background: var(--invert-hover); border-color: var(--invert-hover); }
+.btn .arrow { transition: transform var(--mid) var(--ease); }
+.btn:hover .arrow { transform: translateX(3px); }
+/* Never split words in navigation or buttons */
+.btn, .nav-links, .menu-toggle, .facts dt { overflow-wrap: normal; }
+
+/* Text link with an arrow that nudges on hover */
+.link-arrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+.link-arrow:hover { text-decoration-color: currentColor; }
+.link-arrow svg { flex: none; transition: transform var(--mid) var(--ease); }
+.link-arrow:hover svg { transform: translateX(3px); }
+
+/* ==========================================================
+   4. MASTHEAD AND NAVIGATION
+   Two tiers, like the SLSU website: a logo band, then a navy bar
+   that stays at the top of the screen while scrolling.
+   ========================================================== */
+.masthead { background: var(--mast-bg); color: var(--mast-text); }
+.masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 96px; padding-block: 14px; }
+.brand { min-width: 0; display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
+.brand-mark { flex: none; display: flex; gap: 10px; }
+.brand-mark img { width: 56px; height: 56px; object-fit: contain; }
+.brand-text { min-width: 0; display: grid; gap: 2px; padding-left: 16px; border-left: 1px solid var(--line); }
+.brand-uni { font: 600 .75rem/1.3 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--mast-soft); }
+.brand-prog { font: 600 clamp(1.25rem, 1rem + .6vw, 1.5rem)/1.15 var(--font-heading); }
+.pre-short { display: none; text-decoration: none; }
+.header-logo { width: clamp(124px, 11vw, 156px); }   /* About Us: IdeaOn wordmark */
+.masthead-link { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: .875rem; font-weight: 500; color: var(--mast-soft); text-decoration: none; }
+.masthead-link:hover { color: var(--mast-text); text-decoration: underline; }
+
+.navbar { position: sticky; top: 0; z-index: 20; background: var(--bar-bg); color: var(--on-bar); --focus: var(--focus-on-dark);
+  transition: box-shadow var(--mid) var(--ease); }
+.navbar.is-stuck { box-shadow: 0 8px 20px -14px rgb(0 0 0 / .55); }
+.navbar-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px; min-height: var(--bar-h); }
+/* Small identity that fades in once the logo band has scrolled away */
+.navbar-brand { justify-self: start; display: flex; align-items: center; gap: 10px; min-width: 0; color: inherit; text-decoration: none;
+  font: 600 1.0625rem/1.1 var(--font-heading); opacity: 0; transform: translateX(-6px); pointer-events: none;
+  transition: opacity var(--mid) var(--ease), transform var(--mid) var(--ease); }
+.navbar-brand img { flex: none; width: 30px; height: 30px; object-fit: contain; }
+.navbar.is-stuck .navbar-brand { opacity: 1; transform: none; pointer-events: auto; }
+.nav-links { display: flex; align-items: center; gap: clamp(8px, 2vw, 28px); }
+.nav-links a { position: relative; display: flex; align-items: center; gap: 8px; min-height: var(--bar-h); padding-inline: 4px;
+  font-size: .9375rem; font-weight: 500; color: inherit; text-decoration: none; opacity: .86; transition: opacity var(--fast) var(--ease); }
+/* Gold underline that grows under the hovered or current item */
+.nav-links a::after { content: ""; position: absolute; left: 4px; right: 4px; bottom: 12px; height: 2px; background: var(--bar-indicator);
+  transform: scaleX(0); transform-origin: left; transition: transform var(--mid) var(--ease); }
+.nav-links a:hover, .nav-links a[aria-current] { opacity: 1; }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-links a[aria-current]::after { transform: scaleX(1); }
+.nav-links .nav-external { display: none; }
+.nav-cta { justify-self: end; }
+.nav-cta .btn { min-height: 40px; padding: 8px 20px; }
+
+.menu-toggle { display: none; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px; border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: var(--radius); background: none; color: inherit; font: 600 .9375rem var(--font-body); cursor: pointer;
+  transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
+.menu-toggle:hover { border-color: currentColor; }
+/* Three lines that turn into a cross */
+.menu-icon { position: relative; width: 18px; height: 12px; }
+.menu-icon span { position: absolute; left: 0; right: 0; height: 2px; border-radius: 1px; background: currentColor; transition: transform var(--mid) var(--ease), opacity var(--fast) var(--ease); }
+.menu-icon span:nth-child(1) { top: 0; }
+.menu-icon span:nth-child(2) { top: 5px; }
+.menu-icon span:nth-child(3) { top: 10px; }
+[aria-expanded="true"] .menu-icon span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+[aria-expanded="true"] .menu-icon span:nth-child(2) { opacity: 0; }
+[aria-expanded="true"] .menu-icon span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+/* ==========================================================
+   5. HOMEPAGE SECTIONS
+   ========================================================== */
+.hero { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); min-height: min(760px, 100svh - 96px - var(--bar-h)); background: var(--brand); }
+.hero-copy {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 28px;
+  color: var(--on-brand); --focus: var(--focus-on-dark);
+  padding: 64px clamp(40px, 5vw, 72px) 64px max(var(--gutter), 100% - var(--page) / 2);
+}
+.hero-copy > * { max-width: 100%; }
+.hero-logo { width: clamp(96px, 8vw, 124px); aspect-ratio: 1; }
+.degree { display: block; margin-bottom: 10px; font-size: clamp(1.0625rem, .95rem + .5vw, 1.5rem); font-weight: 500; line-height: 1.3; color: var(--on-brand-soft); }
+.program { display: block; color: var(--brand-accent); }
+.hero-lead { font-size: clamp(1.0625rem, 1rem + .35vw, 1.25rem); color: var(--on-brand-soft); max-width: 40ch; }
+.hero-photo { min-height: 320px; border-radius: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.overview { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.overview-copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.overview-copy .section-head { margin-bottom: 8px; }
+.overview-copy p:first-of-type { font-size: 1.1875rem; line-height: 1.6; }
+.facts { border-top: 2px solid var(--text); }
+.facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.facts dt { flex: none; font-size: .875rem; color: var(--text-soft); }
+.facts dt, .facts dd, .closing-copy { min-width: 0; }
+.facts dd { font-weight: 600; text-align: right; }
+
+.pillars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.pillars li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; padding: 32px 24px 8px; border-left: 1px solid var(--line); }
+.pillars li:first-child { border-left: 0; padding-left: 0; }
+.pillars li:last-child { padding-right: 0; }
+.pillar-icon { width: 52px; height: 52px; margin-bottom: 8px; }
+.pillars p { font-size: .9375rem; color: var(--text-soft); }
+
+.careers { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 96px); align-items: stretch; }
+.careers-photo { min-height: 480px; }
+.careers-photo img { object-position: 40% 50%; }
+.career-list { border-top: 2px solid var(--text); }
+.career-list li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.career-list p { color: var(--text-soft); font-size: .9375rem; }
+.industries { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.industries h3 { width: 100%; margin-bottom: 2px; }
+.industries span { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: .875rem; }
+
+.closing { background: var(--band); color: var(--on-band); --focus: var(--focus-on-dark); }
+.closing .wrap { display: flex; align-items: center; justify-content: space-between; gap: 48px; padding-block: clamp(64px, 7vw, 96px); }
+.closing-copy { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 100%; gap: 14px; }
+.closing-copy p { color: var(--on-brand-soft); }
+
+/* ==========================================================
+   6. ABOUT US
+   ========================================================== */
+.agency { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.agency-logo { aspect-ratio: 1195 / 322; }
+.agency-copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+/* Six members: two rows of three, centered */
+.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px clamp(20px, 3vw, 40px); max-width: 960px; margin-inline: auto; text-align: center; }
+.team li { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; align-content: start; justify-items: center; }
+/* White tiles so every personal logo sits on the same clean background */
+.team .slot, .team .slot:has(img) { width: 100%; aspect-ratio: 1; margin-bottom: 16px; background: var(--tile); border: 1px solid var(--tile-line);
+  transition: box-shadow var(--mid) var(--ease), transform var(--mid) var(--ease); }
+.team .slot img { inset: 14%; width: 72%; height: 72%; }
+.team h3 { font-family: var(--font-heading); font-size: clamp(1.25rem, 1rem + .5vw, 1.375rem); line-height: 1.25; font-weight: 600; text-wrap: balance; }
+/* Logo / face switch. Each member's photo is revealed through a shape taken from
+   their own logo (diamond, star, flower, rising bars, pen stroke, circuit chip),
+   while the logo leaves in its own way. Hover on a mouse; tap or Enter elsewhere.
+   The reveal shapes are in the data-fx block below. */
+.flip { --reveal: 560ms; --reveal-ease: cubic-bezier(.45, .05, .25, 1); }
+.flip-logo { transition: transform 380ms var(--ease), opacity 300ms var(--ease), filter 380ms var(--ease); }
+.flip-photo { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; overflow: hidden;
+  background: var(--black, #000); color: var(--lavender, #fff); font: 600 1.25rem/1.35 var(--font-heading); text-align: center;
+  clip-path: var(--clip-from); transition: clip-path var(--reveal) var(--reveal-ease); }
+.flip-empty { opacity: 0; transform: translateY(8px); transition: opacity 240ms var(--ease), transform 240ms var(--ease); }
+.team .flip-photo img { inset: 0; width: 100%; height: 100%; object-fit: cover; transform: var(--img-from);
+  transition: transform var(--reveal) var(--reveal-ease); }
+/* Open state: tapped / keyboard (is-flipped) or hovered with a mouse */
+.flip.is-flipped .flip-photo { clip-path: var(--clip-to); }
+.flip.is-flipped .flip-photo img { transform: none; }
+.flip.is-flipped .flip-empty { opacity: 1; transform: none; transition-delay: 200ms; }
+.flip.is-flipped .flip-logo { transform: var(--logo-out); opacity: 0; filter: blur(3px); }
+@media (hover: hover) and (pointer: fine) {
+  .js .flip:hover .flip-photo { clip-path: var(--clip-to); }
+  .js .flip:hover .flip-photo img { transform: none; }
+  .js .flip:hover .flip-empty { opacity: 1; transform: none; transition-delay: 200ms; }
+  .js .flip:hover .flip-logo { transform: var(--logo-out); opacity: 0; filter: blur(3px); }
+}
+.flip[data-fx="diamond"] { --clip-from: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%);
+  --clip-to: polygon(50% -52%, 152% 50%, 50% 152%, -52% 50%);
+  --logo-out: rotate(45deg) scale(.55); --img-from: scale(1.3) rotate(-10deg); }
+.flip[data-fx="star"] { --clip-from: polygon(62% 37%, 62% 37%, 62% 37%, 62% 37%, 62% 37%, 62% 37%, 62% 37%, 62% 37%, 62% 37%, 62% 37%);
+  --clip-to: polygon(192.7% 3.6%, 120.4% 72.9%, 138.2% 171.4%, 50% 124%, -38.2% 171.4%, -20.4% 72.9%, -92.7% 3.6%, 6.5% -9.9%, 50% -100%, 93.5% -9.9%);
+  --logo-out: rotate(-18deg) scale(1.25); --img-from: scale(1.25); }
+.flip[data-fx="bloom"] { --clip-from: polygon(58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%, 58% 28%);
+  --clip-to: polygon(121.7% -48.7%, 129.4% -38.2%, 131.6% -23.5%, 129% -7.4%, 124% 7.3%, 119.9% 18.9%, 119.6% 27.4%, 124.8% 34.1%, 134.9% 41.1%, 147.6% 50%, 159.2% 61.5%, 166.1% 74.7%, 166% 87.7%, 158.5% 98.3%, 145.1% 104.9%, 129% 107.4%, 113.5% 107.1%, 101.2% 106.8%, 93% 109.2%, 88.2% 116.2%, 84.7% 128%, 80.2% 142.8%, 72.8% 157.4%, 62.4% 168.1%, 50% 172%, 37.6% 168.1%, 27.2% 157.4%, 19.8% 142.8%, 15.3% 128%, 11.8% 116.2%, 7% 109.2%, -1.2% 106.8%, -13.5% 107.1%, -29% 107.4%, -45.1% 104.9%, -58.5% 98.3%, -66% 87.7%, -66.1% 74.7%, -59.2% 61.5%, -47.6% 50%, -34.9% 41.1%, -24.8% 34.1%, -19.6% 27.4%, -19.9% 18.9%, -24% 7.3%, -29% -7.4%, -31.6% -23.5%, -29.4% -38.2%, -21.7% -48.7%, -9.4% -52.8%, 5.3% -50.3%, 19.8% -42.8%, 32.2% -33.5%, 42% -26.1%, 50% -23.2%, 58% -26.1%, 67.8% -33.5%, 80.2% -42.8%, 94.7% -50.3%, 109.4% -52.8%);
+  --logo-out: translateY(10%) rotate(10deg) scale(.9); --img-from: scale(1.3) rotate(-12deg); }
+.flip[data-fx="rise"] { --clip-from: polygon(0% 100%, 0% 100%, 20% 100%, 20% 100%, 40% 100%, 40% 100%, 60% 100%, 60% 100%, 80% 100%, 80% 100%, 100% 100%, 100% 100%);
+  --clip-to: polygon(0% 100%, 0% 0%, 20% 0%, 20% -20%, 40% -20%, 40% -40%, 60% -40%, 60% -60%, 80% -60%, 80% -80%, 100% -80%, 100% 100%);
+  --logo-out: translateY(-28%) scale(.92); --img-from: translateY(12%) scale(1.15); }
+.flip[data-fx="script"] { --clip-from: polygon(-40% 0%, -8% 0%, -5.6% 5%, -5.1% 10%, -7.5% 15%, -12.3% 20%, -18% 25%, -22.5% 30%, -24.3% 35%, -23.2% 40%, -20.6% 45%, -18.5% 50%, -18.5% 55%, -21.5% 60%, -26.6% 65%, -32.2% 70%, -36.3% 75%, -37.5% 80%, -36% 85%, -33.3% 90%, -31.5% 95%, -32.1% 100%, -40% 100%);
+  --clip-to: polygon(-40% 0%, 138% 0%, 140.4% 5%, 140.9% 10%, 138.5% 15%, 133.7% 20%, 128% 25%, 123.5% 30%, 121.7% 35%, 122.8% 40%, 125.4% 45%, 127.5% 50%, 127.5% 55%, 124.5% 60%, 119.4% 65%, 113.8% 70%, 109.7% 75%, 108.5% 80%, 110% 85%, 112.7% 90%, 114.5% 95%, 113.9% 100%, -40% 100%);
+  --logo-out: translateX(14%) skewX(-12deg); --img-from: translateX(-8%) scale(1.15); }
+.flip[data-fx="circuit"] { --clip-from: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%);
+  --clip-to: polygon(128% 50%, 105.2% 105.2%, 50% 128%, -5.2% 105.2%, -28% 50%, -5.2% -5.2%, 50% -28%, 105.2% -5.2%);
+  --logo-out: rotate(90deg) scale(.7); --img-from: rotate(-30deg) scale(1.4); }
+/* Live logos (js/team-logos.js): the logo is real SVG and its parts move in a few groups.
+   The logo sits underneath the photo layer, so the logo-shaped opening covers the parts as they move.
+   The whole logo itself never fades, blurs or shrinks; the script moves only its parts. */
+.team .flip .logo-svg { position: absolute; inset: 14%; width: 72%; height: 72%; overflow: visible; pointer-events: none; }
+.flip.is-live .flip-logo, .flip.is-live.is-flipped .flip-logo { transform: none; opacity: 1; filter: none; transition: none; }
+.flip.is-live .flip-photo { transition-delay: 0ms; }
+.flip.is-live { --lead: 420ms; }
+.flip.is-live.is-flipped .flip-photo { transition-delay: var(--lead); }
+@media (hover: hover) and (pointer: fine) {
+  .js .flip.is-live:hover .flip-logo { transform: none; opacity: 1; filter: none; }
+  .js .flip.is-live:hover .flip-photo { transition-delay: var(--lead); }
+}
+.loading body .logo-svg { opacity: 0; }
+
+/* The whole box is the control: an invisible button covers it, so keyboards
+   and screen readers can open it, with no extra icon on top of the logo */
+.flip-btn { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit;
+  background: transparent; cursor: pointer; }
+.flip-btn:focus-visible { outline: 2px solid var(--surface-text); outline-offset: 4px; }
+html:not(.js) .flip-btn { display: none; }
+.js .flip { cursor: pointer; }
+.js .flip:hover { box-shadow: 0 16px 30px -18px rgb(0 0 0 / .5); transform: translateY(-3px); }
+.role { font-size: .8125rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-soft); }
+
+/* ==========================================================
+   7. FOOTER
+   ========================================================== */
+.footer { background: var(--footer-bg); color: var(--on-footer); --focus: var(--focus-on-dark); font-size: .9375rem; }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); gap: 48px; padding-block: 64px 48px; }
+.footer .brand-text { border-color: var(--footer-line); }
+.footer .brand-uni { color: var(--footer-soft); }
+.footer h2 { margin-bottom: 18px; font: 600 .8125rem/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--footer-soft); }
+.footer-nav ul, .footer-contact { display: grid; gap: 10px; font-style: normal; }
+.footer-nav a, .footer-contact a { color: var(--on-footer); text-decoration: none; }
+.footer-nav a:hover, .footer-contact a:hover { text-decoration: underline; }
+/* About Us is the only way to the agency page from the homepage, so it is the largest link in the footer */
+.footer-about { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; color: var(--on-footer); text-decoration: none;
+  font: 600 clamp(1.75rem, 1.3rem + 1.4vw, 2.25rem)/1.1 var(--font-heading); }
+.footer-about span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--bar-indicator); }
+.footer-about svg { flex: none; transition: transform var(--mid) var(--ease); }
+.footer-about:hover svg { transform: translateX(4px); }
+.footer-team p { margin-top: 12px; color: var(--footer-soft); }
+.footer-base { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; padding-block: 22px; border-top: 1px solid var(--footer-line); color: var(--footer-soft); font-size: .875rem; }
+.footer-base a { color: inherit; }
+.credit { min-width: 0; display: flex; align-items: center; gap: 14px; }
+.credit img { flex: none; width: 92px; height: auto; }
+
+/* ==========================================================
+   8. APPLY NOW DIALOG
+   Fades and lifts in; fades back out on close.
+   ========================================================== */
+dialog { width: min(520px, 100% - 32px); padding: 40px; border: 0; border-radius: 6px; background: var(--bg); color: var(--text);
+  box-shadow: 0 30px 60px -20px rgb(8 18 42 / .45);
+  opacity: 0; transform: translateY(10px) scale(.985);
+  transition: opacity var(--mid) var(--ease), transform var(--mid) var(--ease), overlay var(--mid) allow-discrete, display var(--mid) allow-discrete; }
+dialog[open] { opacity: 1; transform: none; }
+@starting-style { dialog[open] { opacity: 0; transform: translateY(10px) scale(.985); } }
+dialog::backdrop { background: var(--overlay); opacity: 0; transition: opacity var(--mid) var(--ease), overlay var(--mid) allow-discrete, display var(--mid) allow-discrete; }
+dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open]::backdrop { opacity: 0; } }
+dialog form, .apply-done { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+dialog h2 { font-size: 2rem; }
+label { display: grid; gap: 6px; font-size: .9375rem; font-weight: 600; }
+input { width: 100%; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid var(--field-line); border-radius: var(--radius);
+  background: var(--field); color: var(--field-text); font: 1rem var(--font-body); caret-color: var(--accent);
+  transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+input:hover { border-color: var(--text); }
+input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+
+/* ==========================================================
+   9. MOTION
+   Arrival: once the skeleton clears, the page builds itself in,
+   piece by piece in reading order (js/main.js sets the order).
+   Parts further down build in as they scroll into view.
+   ========================================================== */
+.pre-build body { visibility: hidden; }   /* one frame only, so nothing flashes before the build starts */
+.build [data-b]:not(.in) { opacity: 0; }
+.build [data-b].in { animation: build-in var(--build) var(--ease-out) var(--d, 0ms) backwards; }
+.build [data-b="photo"].in { animation-name: build-photo; animation-duration: 1600ms; }
+.build [data-b="photo"].in img { animation: build-zoom 2200ms var(--ease-out) var(--d, 0ms) backwards; }
+.build [data-b="bar"].in { animation-name: build-bar; }
+@keyframes build-in { from { opacity: 0; transform: translateY(28px); filter: blur(6px); } }
+@keyframes build-photo { from { opacity: 0; } }
+@keyframes build-zoom { from { transform: scale(1.12); filter: blur(10px); } }
+@keyframes build-bar { from { opacity: 0; transform: translateY(-12px); } }
+
+/* Reduced motion (an operating-system setting): keep the fades, drop the movement.
+   Nothing slides, zooms, blurs or tilts; elements still fade smoothly in and out. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .build [data-b].in, .build [data-b="photo"].in { animation-name: build-photo; }
+  .build [data-b="photo"].in img { animation: none; }
+  .js .flip:hover, .js .flip:hover .flip-logo, .flip.is-flipped .flip-logo, .team .flip-photo img { transform: none !important; filter: none !important; }
+  /* The logo-shaped wipes stay: they reveal in place without moving anything */
+  .flip-logo { filter: none !important; }
+  /* The live team logos keep their motion: it only runs when someone hovers or taps, inside one small box */
+  .js .navbar { transform: none !important; }
+  dialog, dialog[open] { transform: none; }
+}
+
+/* ==========================================================
+   10. SMALLER SCREENS AND BROWSER ZOOM
+   Zooming in narrows the page, so these rules handle zoom too.
+   Breakpoints use em so they also follow the browser's text size.
+   ========================================================== */
+@media (max-width: 64em) {
+  .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 8px; }
+  .pillars li:nth-child(3n + 1) { border-left: 0; padding-left: 0; }
+  .pillars li:nth-child(3n) { padding-right: 0; }
+  .pillars li:nth-child(n + 4) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 60em) {
+  html { scroll-padding-top: calc(var(--mast-h, 72px) + 16px); }
+  .hero, .overview, .careers, .agency { grid-template-columns: minmax(0, 1fr); }
+  .overview, .careers, .agency { gap: 48px; }
+  .hero { min-height: 0; }
+  .hero-copy { padding: 56px var(--gutter) 64px; }
+  .hero-photo { order: 2; min-height: clamp(240px, 60vw, 460px); }
+  .careers-photo { min-height: clamp(240px, 64vw, 480px); }
+  .agency-logo { width: min(100%, 360px); }
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .closing .wrap { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .footer-brand { grid-column: 1 / -1; }
+
+  /* Logo band stays on top; the navigation folds into a menu */
+  .masthead { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); }
+  .masthead-inner { min-height: 72px; padding-block: 10px; }
+  .brand-mark img { width: 44px; height: 44px; }
+  .brand-text { padding-left: 12px; }
+  .masthead-link { display: none; }
+  .js .menu-toggle { display: inline-flex; }
+  .navbar { position: static; }
+  .navbar-inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .navbar-brand { display: none; }
+  .nav-links { flex-wrap: wrap; justify-content: center; gap: 0 20px; }
+  .nav-cta { justify-self: center; padding-bottom: 14px; }
+  /* With JavaScript: a panel that drops down under the logo band */
+  .js .navbar { position: fixed; z-index: 25; top: var(--mast-h, 72px); left: 0; right: 0; max-height: calc(100dvh - var(--mast-h, 72px)); overflow-y: auto;
+    box-shadow: 0 18px 30px -20px rgb(0 0 0 / .6);
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity var(--mid) var(--ease), transform var(--mid) var(--ease), visibility var(--mid); }
+  .js .navbar.is-open { opacity: 1; visibility: visible; transform: none; }
+  .js .nav-links { flex-direction: column; align-items: stretch; gap: 0; padding-block: 8px; }
+  .js .nav-links a { min-height: 52px; padding-inline: 0; border-bottom: 1px solid var(--bar-line); opacity: 1; }
+  .js .nav-links a::after { left: 0; right: auto; width: 32px; bottom: 10px; }
+  .js .nav-links .nav-external { display: flex; }
+  .js .nav-cta { justify-self: stretch; padding: 16px 0 20px; }
+  .js .nav-cta .btn { width: 100%; min-height: 48px; }
+}
+@media (max-width: 35em) {
+  :root { --gutter: 20px; }
+  .pillars { grid-template-columns: minmax(0, 1fr); }
+  .pillars li, .pillars li:nth-child(n) { padding: 24px 0; border-left: 0; border-top: 1px solid var(--line); }
+  .pillars li:first-child { border-top: 0; }
+  .career-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .team { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .team .slot { width: min(100%, 280px); }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .brand-mark { gap: 6px; }
+  .brand-mark img { width: 38px; height: 38px; }
+  .masthead .brand-uni { display: none; }
+  .masthead .pre-long { display: none; }
+  .masthead .pre-short { display: inline; }
+  .brand-prog { font-size: 1.125rem; }
+  .footer .brand-uni { font-size: .6875rem; letter-spacing: .1em; }
+  dialog { padding: clamp(18px, 6vw, 28px); }
+  .actions { width: 100%; }
+  .actions .btn { flex: 1 1 100%; padding-inline: 12px; overflow-wrap: anywhere; }
+}
+/* Very narrow screens or very high zoom: keep only the seal and the menu */
+@media (max-width: 22em) {
+  .masthead .brand-mark img + img { display: none; }
+}
+/* Short windows: phones held sideways, or high zoom */
+@media (max-height: 30em) {
+  .masthead, .navbar { position: static; }
+  .js .navbar { position: static; opacity: 1; visibility: visible; transform: none; display: none; }
+  .js .navbar.is-open { display: block; }
+  html { scroll-padding-top: 0; }
+}
+
+/* ==========================================================
+   11. SKELETON LOADING (timing is in js/loader.js)
+   Greys out the real elements in place, so nothing shifts
+   when the content appears.
+   ========================================================== */
+.loading body :is(h1 span, .agency-copy h1, h2, h3, p, dt, dd, .nav-links a, .btn, .menu-toggle, .masthead-link, .brand-text > span, .brand-mark img, .footer a, .credit > span, .slot) {
+  color: transparent !important; border-color: transparent !important; border-radius: var(--radius);
+  background: var(--sk); text-decoration: none !important; box-shadow: none !important;
+  animation: skeleton-pulse 1s ease-in-out infinite alternate;
+}
+.loading body :is(.nav-links a, .footer a)::after, .loading body .section-head h2::after { visibility: hidden; }
+.loading body .brand-mark img, .loading body .slot img, .loading body .footer svg, .loading body .masthead-link svg { opacity: 0; }
+.loading body :is(.hero-copy, .closing, .navbar, .footer) { --sk: var(--sk-dark); }
+/* Paragraphs become separate text lines */
+.loading body p { background: repeating-linear-gradient(var(--sk) 0 .7lh, transparent .7lh 1lh); }
+.loading body :is(.agency-copy h1, h1 span, h2, h3, p, .brand-text > span) { width: fit-content; }
+.loading body .todo { background: none !important; color: transparent !important; outline: 0 !important; }
+.loading body :is(.flip-btn, .flip-empty) { visibility: hidden; }
+@keyframes skeleton-pulse { to { opacity: .45; } }
+
+/* Reduced motion: the skeleton holds still instead of pulsing */
+@media (prefers-reduced-motion: reduce) {
+  .loading body * { animation: none !important; }
+}

@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg viewBox="28.61 57.50 152.78 182.00" width="152.78" height="182.00"
+  
+  
+  
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="NewLogo.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#999999"
+     borderopacity="1"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:lockguides="false"
+     inkscape:zoom="0.42709131"
+     inkscape:cx="-107.70531"
+     inkscape:cy="538.52653"
+     inkscape:window-width="1536"
+     inkscape:window-height="836"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid9"
+       units="mm"
+       originx="396.85039"
+       originy="561.25984"
+       spacingx="0.99999998"
+       spacingy="1"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="false"
+       dotted="false"
+       snapvisiblegridlinesonly="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient64"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#aa0000;stop-opacity:1;"
+         offset="0"
+         id="stop64" />
+      <stop
+         style="stop-color:#ff0000;stop-opacity:1;"
+         offset="1"
+         id="stop65" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient62"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#aa0000;stop-opacity:1;"
+         offset="0"
+         id="stop62" />
+      <stop
+         style="stop-color:#ff0000;stop-opacity:1;"
+         offset="1"
+         id="stop63" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient52"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#aa0000;stop-opacity:1;"
+         offset="0.30000001"
+         id="stop52" />
+      <stop
+         style="stop-color:#ff0000;stop-opacity:1;"
+         offset="0.6604529"
+         id="stop54" />
+    </linearGradient>
+    <inkscape:path-effect
+       effect="spiro"
+       id="path-effect52"
+       is_visible="true"
+       lpeversion="1" />
+    <inkscape:path-effect
+       effect="spiro"
+       id="path-effect39"
+       is_visible="true"
+       lpeversion="1" />
+    <inkscape:path-effect
+       effect="spiro"
+       id="path-effect37"
+       is_visible="true"
+       lpeversion="1" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient52"
+       id="linearGradient53"
+       x1="109.12094"
+       y1="114.98487"
+       x2="109.12094"
+       y2="64.697487"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient62"
+       id="linearGradient63"
+       x1="138.46233"
+       y1="74.215645"
+       x2="144.6573"
+       y2="66.832741"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient64"
+       id="linearGradient65"
+       x1="138.46233"
+       y1="74.215652"
+       x2="144.65732"
+       y2="66.832733"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="g24"
+       inkscape:label="Flower"
+       transform="translate(-4.120685,26.629752)">
+      <circle
+         style="opacity:1;fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke-width:3.33633"
+         id="path20"
+         cx="109.12068"
+         cy="101.84391"
+         r="46.656094"
+         inkscape:label="Bottom Void"
+         transform="translate(0,30.162513)" />
+      <g
+         id="g44"
+         inkscape:label="Top Arrow">
+        <path
+           d="m 109.12095,40.62042 -31.819777,31.819763 6.67608,6.675561 a 36.999996,36.999996 0 0 1 25.143697,-9.855729 36.999996,36.999996 0 0 1 25.14368,9.855729 l 6.67608,-6.675561 z"
+           style="fill:#000000;fill-rule:evenodd;stroke-width:2.64583"
+           id="path25"
+           transform="translate(0,31.220846)"
+           inkscape:label="Bottom Arrow T" />
+        <path
+           style="fill:#550000;fill-opacity:1;fill-rule:evenodd;stroke-width:2.64583"
+           d="M 140.94071,103.66103 V 72.422337 l -6.67608,6.693408 v 17.869204 z"
+           id="path36"
+           inkscape:label="Panel TR" />
+        <path
+           style="fill:#550000;fill-opacity:1;fill-rule:evenodd;stroke-width:2.64583"
+           d="M 77.301171,103.66102 V 72.422337 l 6.67608,6.693408 v 17.869204 z"
+           id="path40"
+           inkscape:label="Panel TL" />
+        <path
+           d="m 109.12095,40.62042 -31.819777,31.819763 6.67608,6.675561 a 36.999996,36.999996 0 0 1 25.143697,-9.855729 36.999996,36.999996 0 0 1 25.14368,9.855729 l 6.67608,-6.675561 z"
+           style="fill:#2b0000;fill-rule:evenodd;stroke-width:2.64583"
+           id="path21"
+           inkscape:label="Top Arrow T" />
+        <path
+           style="fill:url(#linearGradient53);fill-opacity:1;fill-rule:evenodd;stroke-width:2.64583"
+           d="m 83.977251,79.115745 v 31.306595 c 0,0 9.873154,-9.94148 25.143689,-9.94148 14.72947,0 25.14369,9.85568 25.14369,9.85568 V 79.115745 c 0,0 -8.41422,-9.85573 -25.14369,-9.85573 -16.270535,0 -25.143689,9.85573 -25.143689,9.85573 z"
+           id="path32"
+           sodipodi:nodetypes="ccsccsc"
+           inkscape:label="Panel T" />
+      </g>
+      <g
+         id="g51"
+         inkscape:label="Middle-Right Arrow"
+         transform="matrix(-1,0,0,1,218.24137,0)">
+        <path
+           d="m 136.74097,81.639621 a 36.999996,36.999996 0 0 1 9.37979,24.620209 36.999996,36.999996 0 0 1 -9.37979,24.6202 l 7.19956,7.19956 31.81976,-31.81976 -31.81976,-31.819769 z"
+           style="fill:#000000;fill-rule:evenodd;stroke-width:2.64583"
+           id="path47"
+           transform="translate(0,31.220846)"
+           inkscape:label="Bottom Arrow R" />
+        <path
+           style="fill:#550000;fill-opacity:1;fill-rule:evenodd;stroke-width:2.64583"
+           d="m 136.74097,130.81192 7.19956,7.19956 7.9e-4,11.98095 c 0,0 -7.9e-4,1.17424 -2.99511,6.36056 -2.01168,3.48432 -4.2052,5.74793 -4.2052,5.74793 z"
+           id="path48"
+           sodipodi:nodetypes="cccscc"
+           inkscape:label="Panel MBIR" />
+        <path
+           style="fill:#aa0000;fill-opacity:1;fill-rule:evenodd;stroke-width:2.64583"
+           d="m 136.74097,50.418774 v 31.220847 l 6.07004,8.989986 c 0.84109,-1.748423 1.54027,-3.565088 2.08841,-5.426261 1.44822,-4.917356 1.82805,-10.140541 1.16158,-15.223212 -0.58671,-4.474384 -1.98555,-8.852642 -4.2106,-12.778644 -1.39962,-2.469564 -3.12197,-4.755972 -5.10943,-6.782716 z"
+           id="path49"
+           transform="translate(0,31.220846)"
+           inkscape:original-d="m 136.74097,50.418774 v 31.220847 l 6.07004,8.989986 c 0,0 1.36055,-3.610221 2.08841,-5.426261 0.72785,-1.816036 0.82824,-10.223211 1.16158,-15.223212 0.33333,-4.999997 -2.87726,-8.445309 -4.2106,-12.778644 -1.33333,-4.333333 -3.40629,-4.521811 -5.10943,-6.782716 z"
+           inkscape:path-effect="#path-effect52"
+           inkscape:label="Panel IR" />
+        <path
+           d="m 136.74097,81.639621 a 36.999996,36.999996 0 0 1 9.37979,24.620209 36.999996,36.999996 0 0 1 -9.37979,24.6202 l 7.19956,7.19956 31.81976,-31.81976 -31.81976,-31.819769 z"
+           style="fill:#2b0000;fill-rule:evenodd;stroke-width:2.64583"
+           id="path50"
+           inkscape:label="Top Arrow R" />
+        <path
+           style="fill:#d40000;fill-opacity:1;fill-rule:evenodd;stroke-width:2.64583"
+           d="m 175.76029,106.25983 v 31.22085 l -31.81976,31.81976 v -31.22085 z"
+           id="path51"
+           inkscape:label="Panel MBR" />
+      </g>
+      <g
+         id="g45"
+         inkscape:label="Middle-Right Arrow">
+        <path
+           d="m 136.74097,81.639621 a 36.999996,36.999996 0 0 1 9.37979,24.620209 36.999996,36.999996 0 0 1 -9.37979,24.6202 l 7.19956,7.19956 31.81976,-31.81976 -31.81976,-31.819769 z"
+           style="fill:#000000;fill-rule:evenodd;stroke-width:2.64583"
+           id="path27"
+           transform="translate(0,31.220846)"
+           inkscape:label="Bottom Arrow R" />
+        <path
+           style="fill:#550000;fill-opacity:1;fill-rule:evenodd;stroke-width:2.64583"
+           d="m 136.74097,130.81192 7.19956,7.19956 7.9e-4,11.98095 c 0,0 -7.9e-4,1.17424 -2.99511,6.36056 -2.01168,3.48432 -4.2052,5.74793 -4.2052,5.74793 z"
+           id="path43"
+           sodipodi:nodetypes="cccscc"
+           inkscape:label="Panel MBIR" />
+        <path
+           style="fill:url(#linearGradient63);fill-opacity:1;fill-rule:evenodd;stroke-width:2.64583"
+           d="m 136.74097,50.418774 v 31.220847 l 6.07004,8.989986 c 0.84109,-1.748423 1.54027,-3.565088 2.08841,-5.426261 1.44822,-4.917356 1.82805,-10.140541 1.16158,-15.223212 -0.58671,-4.474384 -1.98555,-8.852642 -4.2106,-12.778644 -1.39962,-2.469564 -3.12197,-4.755972 -5.10943,-6.782716 z"
+           id="path37"
+           transform="translate(0,31.220846)"
+           inkscape:original-d="m 136.74097,50.418774 v 31.220847 l 6.07004,8.989986 c 0,0 1.36055,-3.610221 2.08841,-5.426261 0.72785,-1.816036 0.82824,-10.223211 1.16158,-15.223212 0.33333,-4.999997 -2.87726,-8.445309 -4.2106,-12.778644 -1.33333,-4.333333 -3.40629,-4.521811 -5.10943,-6.782716 z"
+           inkscape:path-effect="#path-effect37"
+           inkscape:label="Panel IR" />
+        <path
+           d="m 136.74097,81.639621 a 36.999996,36.999996 0 0 1 9.37979,24.620209 36.999996,36.999996 0 0 1 -9.37979,24.6202 l 7.19956,7.19956 31.81976,-31.81976 -31.81976,-31.819769 z"
+           style="fill:#2b0000;fill-rule:evenodd;stroke-width:2.64583"
+           id="path22"
+           inkscape:label="Top Arrow R" />
+        <path
+           style="fill:#aa0000;fill-opacity:1;fill-rule:evenodd;stroke-width:2.64583"
+           d="m 175.76029,106.25983 v 31.22085 l -31.81976,31.81976 v -31.22085 z"
+           id="path34"
+           inkscape:label="Panel MBR" />
+      </g>
+      <g
+         id="g47"
+         inkscape:label="Middle-Left Arrow"
+         style="display:inline">
+        <path
+           d="m 81.500923,130.88003 a 36.999996,36.999996 0 0 1 -9.37979,-24.6202 36.999996,36.999996 0 0 1 9.37979,-24.620209 l -7.19956,-7.19956 -31.82028,31.819769 31.82028,31.81976 z"
+           style="fill:#000000;fill-rule:evenodd;stroke-width:2.64583"
+           id="path26"
+           transform="translate(0,31.220846)"
+           inkscape:label="Bottom Arrow L" />
+        <path
+           style="fill:#550000;fill-opacity:1;fill-rule:evenodd;stroke-width:2.64583"
+           d="m 81.500921,130.88003 -7.199559,7.19956 -7.93e-4,11.91294 c 0,0 1.047003,3.36925 3.600156,7.3454 2.289666,3.56581 3.600156,4.76294 3.600156,4.76294 z"
+           id="path41"
+           sodipodi:nodetypes="cccscc"
+           inkscape:label="Panel MBIL" />
+        <path
+           d="m 81.500923,130.88003 a 36.999996,36.999996 0 0 1 -9.37979,-24.6202 36.999996,36.999996 0 0 1 9.37979,-24.620209 l -7.19956,-7.19956 -31.82028,31.819769 31.82028,31.81976 z"
+           style="fill:#2b0000;fill-rule:evenodd;stroke-width:2.64583"
+           id="path24"
+           inkscape:label="Top Arrow L" />
+        <path
+           style="fill:url(#linearGradient65);fill-opacity:1;fill-rule:evenodd;stroke-width:2.64583"
+           d="m 136.74097,50.418774 v 31.220847 l 6.07004,8.989986 c 0.84109,-1.748423 1.54027,-3.565088 2.08841,-5.426261 1.44822,-4.917356 1.82805,-10.140541 1.16158,-15.223212 -0.58671,-4.474384 -1.98555,-8.852642 -4.2106,-12.778644 -1.39962,-2.469564 -3.12197,-4.755972 -5.10943,-6.782716 z"
+           id="path38"
+           transform="matrix(-1,0,0,1,218.24188,31.220846)"
+           inkscape:original-d="m 136.74097,50.418774 v 31.220847 l 6.07004,8.989986 c 0,0 1.36055,-3.610221 2.08841,-5.426261 0.72785,-1.816036 0.82824,-10.223211 1.16158,-15.223212 0.33333,-4.999997 -2.87726,-8.445309 -4.2106,-12.778644 -1.33333,-4.333333 -3.40629,-4.521811 -5.10943,-6.782716 z"
+           inkscape:path-effect="#path-effect39"
+           inkscape:label="Panel IR" />
+        <path
+           style="fill:#aa0000;fill-opacity:1;fill-rule:evenodd;stroke-width:2.64583"
+           d="m 42.481343,106.25983 v 31.22085 l 31.81976,31.81976 v -31.22085 z"
+           id="path39"
+           inkscape:label="Panel MBL" />
+      </g>
+      <g
+         id="g46"
+         inkscape:label="Bottom Arrow"
+         style="display:inline">
+        <path
+           d="m 134.26463,133.40339 a 36.999996,36.999996 0 0 1 -25.14368,9.85625 36.999996,36.999996 0 0 1 -25.143697,-9.85625 l -6.67608,6.67608 31.819777,31.81976 31.81976,-31.81976 z"
+           style="fill:#4d4d4d;fill-rule:evenodd;stroke-width:2.64583"
+           id="path28"
+           transform="translate(0,31.220846)"
+           inkscape:label="Bottom Arrow B" />
+        <path
+           d="m 134.26463,133.40339 a 36.999996,36.999996 0 0 1 -25.14368,9.85625 36.999996,36.999996 0 0 1 -25.143697,-9.85625 l -6.67608,6.67608 31.819777,31.81976 31.81976,-31.81976 z"
+           style="fill:#2b0000;fill-rule:evenodd;stroke-width:2.64583"
+           id="path23"
+           inkscape:label="Top Arrow B" />
+        <path
+           style="display:inline;fill:#ab0000;fill-opacity:1;fill-rule:evenodd;stroke-width:2.64583"
+           d="m 77.301171,171.30032 v -31.22085 l 31.819779,31.81976 31.81976,-31.81976 v 31.22085 l -31.81976,31.81975 z"
+           id="path33"
+           inkscape:label="Panel B" />
+      </g>
+      <rect
+         style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:0;stroke-dasharray:none;stroke-opacity:1"
+         id="rect52"
+         width="15.359634"
+         height="15.359634"
+         x="120.56586"
+         y="-33.754128"
+         transform="rotate(45,-36.409374,15.081252)"
+         inkscape:label="Light Crystal" />
+    </g>
+  </g>
+</svg>

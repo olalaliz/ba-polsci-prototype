@@ -1,0 +1,100 @@
+<svg viewBox="108.77 113.29 560.46 582.94" width="560.46" height="582.94" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    
+    <style>
+      .bg-base { fill: #F8F9FA; }
+      .emerald-fill { fill: #1B4332; }
+      .emerald-stroke { stroke: #1B4332; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .gold-fill { fill: #D4AF37; }
+      .gold-stroke { stroke: #D4AF37; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .charcoal-fill { fill: #232323; }
+      .charcoal-stroke { stroke: #232323; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  
+  <g id="sparkles">
+    
+    <path d="M 275 245 Q 282 260 297 267 Q 282 274 275 289 Q 268 274 253 267 Q 268 260 275 245 Z" class="charcoal-fill" />
+    
+    <circle cx="288" cy="195" r="5" class="charcoal-fill" />
+    <circle cx="325" cy="295" r="4.5" class="charcoal-fill" />
+    <circle cx="515" cy="175" r="4" class="charcoal-fill" />
+    <circle cx="555" cy="215" r="6" class="gold-fill" />
+  </g>
+
+  
+  <g id="floral-bloom">
+    
+    <path d="M 392 265 C 345 262 325 225 335 195 C 345 175 375 180 398 215 C 405 235 402 255 392 265 Z" class="gold-fill" stroke="#232323" stroke-width="3" />
+    
+    <path d="M 398 220 C 392 175 415 140 442 145 C 468 150 475 185 450 225 C 435 245 410 245 398 220 Z" class="emerald-fill" stroke="#D4AF37" stroke-width="3.5" />
+    
+    <path d="M 442 225 C 475 195 518 202 522 232 C 526 260 492 278 450 268 C 432 262 430 242 442 225 Z" class="emerald-fill" stroke="#D4AF37" stroke-width="3.5" />
+    
+    <path d="M 438 265 C 475 260 508 282 498 308 C 488 332 445 328 422 295 C 415 282 422 268 438 265 Z" class="gold-fill" stroke="#232323" stroke-width="3" />
+    
+    <path d="M 385 268 C 395 292 435 295 448 272 C 432 252 398 250 385 268 Z" class="emerald-fill" stroke="#D4AF37" stroke-width="2.5" />
+    <path d="M 412 255 L 402 212 M 420 254 L 424 205 M 428 256 L 442 215" class="gold-stroke" stroke-width="2.5" />
+    <circle cx="402" cy="210" r="3" class="gold-fill" />
+    <circle cx="424" cy="203" r="3" class="gold-fill" />
+    <circle cx="442" cy="213" r="3" class="gold-fill" />
+  </g>
+
+  
+  <g id="floral-stem-and-leaves">
+    
+    <path d="M 415 288 C 402 365 372 455 372 565 C 372 605 375 635 378 665" class="emerald-stroke" stroke-width="8" />
+    
+    <path d="M 374 585 C 395 655 475 668 525 605 C 542 582 552 555 562 528" class="emerald-stroke" stroke-width="7.5" />
+
+    
+    <path d="M 392 385 C 362 372 342 350 335 330 C 358 338 380 355 395 382 Z" class="emerald-fill" />
+    <path d="M 345 340 L 388 378" class="gold-stroke" stroke-width="2" />
+
+    
+    <path d="M 384 445 C 415 415 448 398 475 392 C 455 418 425 438 385 450 Z" class="emerald-fill" />
+    <path d="M 392 442 L 460 400" class="gold-stroke" stroke-width="2" />
+
+    
+    <path d="M 552 550 C 545 522 552 495 568 478 C 578 502 575 528 556 552 Z" class="emerald-fill" />
+    <path d="M 565 490 L 556 544" class="gold-stroke" stroke-width="2" />
+
+    <path d="M 560 555 C 585 538 615 532 638 538 C 618 558 590 568 562 560 Z" class="emerald-stroke" stroke-width="5.5" />
+  </g>
+
+  
+  <g id="monogram-dmc">
+    
+    <g id="letter-D">
+      
+      <rect x="155" y="340" width="18" height="230" class="charcoal-fill" stroke="#D4AF37" stroke-width="2.5" />
+      
+      <path d="M 140 340 L 188 340 M 140 570 L 220 570" class="emerald-stroke" stroke-width="7" />
+      
+      <path d="M 173 342 C 285 342 325 405 325 455 C 325 510 280 568 173 570" class="emerald-stroke" stroke-width="14" />
+      <path d="M 173 342 C 285 342 325 405 325 455 C 325 510 280 568 173 570" class="gold-stroke" stroke-width="2" />
+    </g>
+
+    
+    <g id="letter-M">
+      
+      <path d="M 245 665 L 245 435" class="emerald-stroke" stroke-width="10" />
+      
+      <path d="M 228 665 L 262 665" class="emerald-stroke" stroke-width="7" />
+      
+      <path d="M 245 438 L 312 525 L 378 438" class="emerald-stroke" stroke-width="11" />
+      <path d="M 245 438 L 312 525 L 378 438" class="gold-stroke" stroke-width="1.8" />
+      
+      <path d="M 378 438 L 378 665" class="emerald-stroke" stroke-width="10" />
+      
+      <path d="M 362 665 L 394 665" class="emerald-stroke" stroke-width="7" />
+    </g>
+
+    
+    <g id="letter-C">
+      <path d="M 622 465 C 595 425 535 415 485 445 C 430 478 422 565 468 615 C 512 662 592 652 632 605" class="charcoal-stroke" stroke-width="16" />
+      <path d="M 622 465 C 595 425 535 415 485 445 C 430 478 422 565 468 615 C 512 662 592 652 632 605" class="gold-stroke" stroke-width="2.5" />
+    </g>
+  </g>
+</svg>
